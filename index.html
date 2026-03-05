@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+
+<style>
+body{
+    font-family:sans-serif;
+    text-align:center;
+    background:linear-gradient(180deg,#1e3c72,#2a5298);
+    color:white;
+    margin:0;
+}
+
+h1{
+    margin-top:40px;
+}
+
+#result{
+    margin:40px auto;
+    width:250px;
+    height:250px;
+    background:white;
+    color:black;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:bold;
+    box-shadow:0 0 20px gold;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:gold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:orange;
+}
+
+.rare{
+    animation:flash 0.5s infinite alternate;
+}
+
+@keyframes flash{
+    from{box-shadow:0 0 10px gold;}
+    to{box-shadow:0 0 40px yellow;}
+}
+</style>
+
+</head>
+<body>
+
+<h1>🎮 スマホ風ガチャ</h1>
+
+<div id="result">ガチャを回そう！</div>
+
+<button onclick="gacha()">ガチャを引く</button>
+
+<script>
+
+const characters = [
+{name:"スライム",rarity:1},
+{name:"ゴブリン",rarity:1},
+{name:"ナイト",rarity:2},
+{name:"魔法使い",rarity:2},
+{name:"ドラゴン",rarity:3},
+{name:"天使",rarity:4},
+{name:"神龍",rarity:5}
+];
+
+function getRandomRarity(){
+
+let r = Math.random()*100;
+
+if(r < 50) return 1;
+if(r < 80) return 2;
+if(r < 95) return 3;
+if(r < 99) return 4;
+return 5;
+
+}
+
+function gacha(){
+
+let resultDiv = document.getElementById("result");
+resultDiv.classList.remove("rare");
+resultDiv.innerHTML = "ガチャ中...";
+
+setTimeout(()=>{
+
+let rarity = getRandomRarity();
+
+let candidates = characters.filter(c=>c.rarity==rarity);
+let char = candidates[Math.floor(Math.random()*candidates.length)];
+
+let stars = "⭐".repeat(rarity);
+
+resultDiv.innerHTML =
+`<div>
+${stars}<br><br>
+${char.name}
+</div>`;
+
+if(rarity>=4){
+resultDiv.classList.add("rare");
+}
+
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>
